@@ -157,9 +157,9 @@ if submitted:
         
         input_aligned[columns_to_squish] = scaler.transform(input_aligned[columns_to_squish])
         
-        # 7. MAKE PREDICTIONS (🟢 FIXED: Added back)
-        elig_pred = int(classifier.predict(input_aligned.values))
-        limit_pred = float(regressor.predict(input_aligned.values))
+        # 7. MAKE PREDICTIONS (🟢 USING .item() FIX)
+        elig_pred = int(classifier.predict(input_aligned.values).item())
+        limit_pred = float(regressor.predict(input_aligned.values).item())
         
         status_mapping = {0: "🛑 Rejected", 1: "⚠️ High Risk (Manual Review Needed)", 2: "✅ Approved"}
         final_status = status_mapping.get(elig_pred, "Unknown Error")
@@ -171,11 +171,11 @@ if submitted:
         st.subheader("📊 Applicant Financial Health Profile")
         st.caption("Calculated backend metrics feeding into the AI engines.")
         
-        # Grabbing unscaled display metrics (🟢 FIXED: Added back)
-        disp_income = float(input_data['disposable_income'].values)
-        trust_score = float(input_data['master_trust_score'].values)
-        post_dti = float(input_data['post_loan_dti'].values)
-        total_exp = float(input_data['total_monthly_expenses'].values)
+        # Grabbing unscaled display metrics (🟢 USING .item() FIX)
+        disp_income = float(input_data['disposable_income'].values.item())
+        trust_score = float(input_data['master_trust_score'].values.item())
+        post_dti = float(input_data['post_loan_dti'].values.item())
+        total_exp = float(input_data['total_monthly_expenses'].values.item())
         
         met1, met2, met3, met4 = st.columns(4)
         met1.metric("Calculated Disposable Income", f"₹ {disp_income:,.2f}")
